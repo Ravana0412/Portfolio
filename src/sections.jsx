@@ -744,4 +744,41 @@ function Field({ label, required, children }) {
   );
 }
 
-Object.assign(window, { About, Skills, Education, Contact });
+// ─── Projects ────────────────────────────────────────────────────────────
+function Projects() {
+  const ref = useReveal();
+  const items = [
+    { title: "CLI VoIP Tool", desc: "A command-line based Voice over IP client supporting secure end-to-end encrypted voice calls.", tools: ["Python", "SIP", "WebRTC"] },
+    { title: "Threat Dashboard", desc: "A sleek interface for visualizing honeypot attack traffic globally in real-time.", tools: ["React", "Three.js", "Go"] },
+    { title: "VulnScanner UI", desc: "Automated vulnerability scanner frontend triggering Nmap/Nikto tasks on the backend.", tools: ["Next.js", "shadcn", "Python"] }
+  ];
+  return (
+    <section className="dense-pad relative" data-screen-label="05 Projects">
+      <FloatingGlyphs glyphs={["[ ]", "{ }", "0x00", "API", "SSL"]} count={6}/>
+      <SectionHeader
+        chapter="Chapter V — The Workshop"
+        title={<>Things built in the <em className="italic text-[var(--accent)]">dark</em>.</>}
+        kicker="Experiments at the intersection of security and modern web development."
+      />
+      <div ref={ref} className="reveal mx-auto mt-14 grid max-w-6xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((it, i) => (
+          <div key={i} className="group relative flex flex-col rounded-2xl border border-[var(--p2)]/50 bg-[var(--p1)]/60 p-6 backdrop-blur-sm transition-transform hover:scale-[1.02]">
+            <h3 className="font-display text-[22px] tracking-tight text-[var(--ink)]">{it.title}</h3>
+            <p className="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--ink)]/80">
+              {it.desc}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {it.tools.map((t, j) => (
+                <span key={j} className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-2 py-0.5 font-mono text-[10px] text-[var(--accent)]">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { About, Skills, Education, Projects, Contact });

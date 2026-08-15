@@ -91,6 +91,9 @@ function App() {
                 <MenubarItem onClick={() => document.getElementById("section-edu")?.scrollIntoView({behavior:"smooth"})}>
                   Education — trail markers <span className="ml-auto font-mono text-[10px] text-[var(--ink-soft)]">3</span>
                 </MenubarItem>
+                <MenubarItem onClick={() => document.getElementById("section-projects")?.scrollIntoView({behavior:"smooth"})}>
+                  Projects — the workshop <span className="ml-auto font-mono text-[10px] text-[var(--ink-soft)]">4</span>
+                </MenubarItem>
 
                 <MenubarSeparator/>
                 <MenubarItem onClick={() => document.getElementById("section-contact")?.scrollIntoView({behavior:"smooth"})}>
@@ -165,6 +168,7 @@ function App() {
         <div id="section-about"><About/></div>
         <div id="section-skills"><Skills/></div>
         <div id="section-edu"><Education/></div>
+        <div id="section-projects"><Projects/></div>
 
         <div id="section-contact"><Contact/></div>
       </main>
